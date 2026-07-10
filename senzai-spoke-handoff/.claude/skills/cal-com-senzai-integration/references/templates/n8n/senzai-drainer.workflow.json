@@ -1,0 +1,151 @@
+{
+  "name": "Senzai Drainer",
+  "_comment": "TEMPLATE — import into n8n, then: (1) replace YOUR_APP_DOMAIN with your prod host, (2) set the Authorization header to `Bearer <CRON_SECRET>` via an n8n credential (do NOT hardcode the secret in the node — it was scrubbed from this template). Schedule is every 1 minute; the IF node alerts when the drainer reports failed > 0.",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "0a33dd98-423d-4877-be5b-e9a9b64017d7",
+      "name": "Every minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -576,
+        224
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "url": "https://YOUR_APP_DOMAIN/api/cron/senzai-retry",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer <CRON_SECRET>"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "3128aa07-e80f-4fe8-9313-bae587074490",
+      "name": "Call /api/cron/senzai-retry",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -368,
+        224
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "operator": {
+                "operation": "gt",
+                "type": "number"
+              },
+              "rightValue": 0,
+              "id": "senzai-failed-check",
+              "leftValue": "={{ $json.failed || 0 }}"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "29c5020c-c11c-4767-9811-8667fb51a738",
+      "name": "Any failed?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -144,
+        224
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "type": "string",
+              "name": "summary",
+              "id": "senzai-summary-001",
+              "value": "={{ `Senzai drainer - ${$json.failed || 0} failed, ${$json.succeeded || 0} sent of ${$json.processed || 0} picked` }}"
+            },
+            {
+              "type": "string",
+              "name": "started_at",
+              "id": "senzai-started-001",
+              "value": "={{ $now.toISO() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d97e6804-b61b-4708-a849-d0ede89258ff",
+      "name": "Build alert summary",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        144,
+        112
+      ],
+      "typeVersion": 3.4
+    }
+  ],
+  "connections": {
+    "Every minute": {
+      "main": [
+        [
+          {
+            "node": "Call /api/cron/senzai-retry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call /api/cron/senzai-retry": {
+      "main": [
+        [
+          {
+            "node": "Any failed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any failed?": {
+      "main": [
+        [
+          {
+            "node": "Build alert summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {}
+}

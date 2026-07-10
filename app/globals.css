@@ -1,0 +1,16 @@
+:root {
+  --sage-mist: #dce7dc;
+  --soft-sage: #bfd4c1;
+  --blush: #f6d7d9;
+  --lavender: #dccef0;
+  --cream: #f7f3e9;
+  --warm-taupe: #cdbfaf;
+  --ink: #243126;
+  --gold: #b7832f;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--cream); color: var(--ink); }
+body { margin: 0; font-family: Arial, sans-serif; }
+a { color: inherit; }
+main { min-height: 100vh; }
