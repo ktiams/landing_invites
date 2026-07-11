@@ -168,11 +168,11 @@
 
 ## Fase 8 — Landing pública por evento
 
-- [ ] Ruta `/e/[slug]`.
-- [ ] Diseño personalizado, detalles, fecha localizada por timezone, ubicación/mapa, dress code, agenda, info adicional.
-- [ ] CTA RSVP.
-- [ ] Estados: borrador (no visible), publicado, cancelado, finalizado.
-- [ ] Open Graph personalizado, enlace para compartir, QR del evento.
+- [x] Ruta `/e/[slug]` (acceso público vía service role con proyección de campos segura, sin PII de invitados).
+- [x] Detalles, fecha localizada por timezone, ubicación con link a Google Maps, dress code/agenda/notas desde `event_content`, botón "añadir a calendario".
+- [x] CTA RSVP → `/e/[slug]/rsvp` funcional.
+- [x] Estados: borrador invisible al público (con vista previa para miembros del host), publicado, cancelado, finalizado.
+- [x] Open Graph por evento + noindex (privacidad). Pendientes: imagen OG, QR del evento (Fase 13), diseño personalizado por plantilla.
 
 **Criterio de aceptación:** solo eventos publicados son visibles y nunca se expone información privada de invitados.
 
@@ -185,10 +185,10 @@
 - [ ] Cupo individual de acompañantes, generación de tokens, invitación por email.
 
 ### 9.2 Tres modos RSVP
-- [ ] Registro abierto / validación contra lista / token único.
+- [x] Registro abierto / validación contra lista / token único (API + formulario público verificados; sin token → 401).
 
 ### 9.3 Formulario
-- [ ] Nombre, email, teléfono, asistencia, acompañantes, restricciones alimentarias, mensaje al host.
+- [x] Nombre, email, teléfono, asistencia, acompañantes dinámicos, restricciones alimentarias, mensaje al host (verificado end-to-end con persistencia en BD).
 
 ### 9.4 Seguridad
 - [ ] Rate limiting, captcha/Turnstile si aparece abuso, token hasheado, validación server-side, prevención de duplicados, auditoría.
