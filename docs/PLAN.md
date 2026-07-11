@@ -201,20 +201,20 @@
 
 ## Fase 10 — Dashboard del evento
 
-- [ ] Métricas: convocados, confirmados, rechazados, pendientes, acompañantes, capacidad, response rate, recordatorios, fotos pendientes/aprobadas, asistencia real, costo total, costo por confirmado, costo por asistente real.
-- [ ] Filtros, búsqueda, exportación, estados vacíos, alertas, acciones rápidas, actividad reciente.
+- [x] Métricas: convocados, confirmados, rechazados, pendientes, asistencia esperada, response rate, recordatorios, fotos pendientes/aprobadas (solo Luxe), asistencia real, costo total, costo por confirmado, costo por asistente real (`lib/event-metrics.ts`, verificadas contra BD).
+- [x] Estados vacíos, acciones rápidas, enlace público con copiar. Pendientes: filtros, búsqueda, alertas, actividad reciente.
 
-**Criterio de aceptación:** las métricas coinciden con consultas directas a Supabase.
+**Criterio de aceptación:** las métricas coinciden con consultas directas a Supabase. ✓ verificado
 
 ---
 
 ## Fase 11 — Costos
 
-- [ ] Partidas con categorías configurables; editar/eliminar; historial de cambios; exportación.
-- [ ] Total del evento, costo por confirmado, costo por asistente real (con manejo de división por cero).
-- [ ] Ruta: `/dashboard/events/[eventId]/costs`
+- [x] Partidas con 8 categorías; alta y eliminación con confirmación; historial en `audit_logs` (cost.created/cost.deleted). Pendientes: edición inline, exportación.
+- [x] Total del evento, costo por confirmado (÷ asistencia esperada) y costo por asistente real (÷ check-ins), con división por cero → "—". Verificado: $500.50 / $250.25 / $500.50.
+- [x] Ruta `/dashboard/events/[eventId]/costs` con gating Luxe (Simple ve upsell; `features.cost_metrics`).
 
-**Criterio de aceptación:** los dos costos por persona se muestran por separado y cambian correctamente con RSVP y check-ins.
+**Criterio de aceptación:** los dos costos por persona se muestran por separado y cambian correctamente con RSVP y check-ins. ✓ verificado
 
 ---
 
