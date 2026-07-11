@@ -12,19 +12,25 @@
   "dependencies": {
     "@supabase/ssr": "latest",
     "@supabase/supabase-js": "latest",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.24.0",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
     "resend": "latest",
     "stripe": "latest",
+    "tailwind-merge": "^3.6.0",
     "zod": "latest"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.2",
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "eslint": "latest",
     "eslint-config-next": "latest",
+    "tailwindcss": "^4.3.2",
     "typescript": "latest"
   },
   "overrides": {

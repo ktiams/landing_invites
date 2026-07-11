@@ -1,0 +1,328 @@
+const es = {
+  nav: {
+    packages: "Paquetes",
+    howItWorks: "Cómo funciona",
+    useCases: "Ideas",
+    faq: "Preguntas",
+    login: "Iniciar sesión",
+    getStarted: "Comenzar",
+  },
+  hero: {
+    eyebrow: "Para cada celebración",
+    title: "Cada momento merece ser recordado.",
+    subtitle:
+      "Invitaciones digitales preciosas, RSVP sin fricción y recuerdos que se guardan solos. Crea eventos inolvidables sin hojas de cálculo ni caos de grupo.",
+    ctaPrimary: "Crear mi evento",
+    ctaSecondary: "Ver cómo funciona",
+    trust: "Sin apps que instalar · Se comparte por WhatsApp · Listo en minutos",
+  },
+  features: {
+    eyebrow: "Todo en un solo lugar",
+    title: "Del \"guardemos la fecha\" al último recuerdo",
+    items: [
+      {
+        title: "Invitaciones",
+        description: "Diseños elegantes y personalizables que se ven perfectos en cualquier teléfono.",
+      },
+      {
+        title: "Invitados",
+        description: "Organiza, rastrea y exporta tu lista y sus acompañantes en un solo panel.",
+      },
+      {
+        title: "Experiencia",
+        description: "RSVP, recordatorios automáticos y check-in con QR el día del evento.",
+      },
+      {
+        title: "Recuerdos",
+        description: "Un álbum privado y moderado donde tus invitados suben sus mejores fotos.",
+      },
+    ],
+  },
+  useCases: {
+    eyebrow: "Para cada tipo de celebración",
+    title: "Hecho para cada momento importante",
+    subtitle:
+      "Desde cumpleaños hasta bodas, graduaciones y eventos corporativos — te ayudamos a crear momentos que la gente nunca olvidará.",
+    items: [
+      { name: "Cumpleaños", emoji: "🎈" },
+      { name: "Baby showers", emoji: "🍼" },
+      { name: "Graduaciones", emoji: "🎓" },
+      { name: "Eventos corporativos", emoji: "💼" },
+      { name: "Bodas", emoji: "💍" },
+      { name: "Y más", emoji: "✨" },
+    ],
+  },
+  howItWorks: {
+    eyebrow: "Cómo funciona",
+    title: "Tu evento, listo en tres pasos",
+    steps: [
+      {
+        title: "Diseña tu invitación",
+        description: "Elige un diseño, agrega los detalles del evento y publícalo con un enlace propio.",
+      },
+      {
+        title: "Comparte e invita",
+        description: "Envía por WhatsApp, email o QR. Tus invitados responden en segundos, sin registrarse.",
+      },
+      {
+        title: "Vive el momento",
+        description: "Sigue las confirmaciones en tiempo real, haz check-in con QR y recolecta las fotos.",
+      },
+    ],
+  },
+  packages: {
+    eyebrow: "Paquetes",
+    title: "Un plan para cada tipo de evento",
+    subtitle: "Paga una vez por evento. Sin suscripciones ni sorpresas.",
+    priceComingSoon: "Precio pronto",
+    perEvent: "por evento",
+    mostPopular: "Más elegido",
+    cta: "Comenzar",
+    ctaLuxe: "Elegir Luxe",
+    plans: {
+      simple: {
+        name: "Simple",
+        tagline: "Todo lo esencial para un evento impecable.",
+        features: [
+          "Invitación digital personalizable",
+          "RSVP con acompañantes",
+          "Panel de invitados en tiempo real",
+          "Confirmaciones automáticas por email",
+          "Recordatorios programados",
+          "Check-in con QR el día del evento",
+        ],
+      },
+      luxe: {
+        name: "Luxe",
+        tagline: "La experiencia completa, con recuerdos incluidos.",
+        features: [
+          "Todo lo de Simple",
+          "Álbum privado de fotos moderado",
+          "Métricas de costo por invitado",
+          "Costo por asistente real",
+          "Diseño y detalles ampliados",
+          "Soporte prioritario",
+        ],
+      },
+    },
+  },
+  faq: {
+    eyebrow: "Preguntas frecuentes",
+    title: "Lo que quizá te estás preguntando",
+    items: [
+      {
+        q: "¿Mis invitados necesitan descargar una app?",
+        a: "No. Todo funciona desde el navegador. Reciben un enlace, abren la invitación y confirman en segundos.",
+      },
+      {
+        q: "¿Puedo cambiar los detalles después de publicar?",
+        a: "Sí. Puedes editar fecha, ubicación y contenido cuando quieras; los recordatorios se reprograman solos.",
+      },
+      {
+        q: "¿Cómo funciona el álbum de fotos?",
+        a: "En el paquete Luxe, tus invitados suben fotos a un álbum privado. Tú apruebas cada una antes de que aparezca, y todo se conserva de forma segura.",
+      },
+      {
+        q: "¿Es un pago único o una suscripción?",
+        a: "Un pago único por evento. Sin cargos recurrentes.",
+      },
+      {
+        q: "¿Puedo colaborar con alguien más?",
+        a: "Sí. Puedes invitar hasta dos colaboradores para gestionar el evento contigo.",
+      },
+    ],
+  },
+  finalCta: {
+    title: "¿Lista tu próxima celebración?",
+    subtitle: "Crea tu primer evento hoy. Se siente tan bonito como se ve.",
+    cta: "Crear mi evento",
+    secondary: "Hablar con nosotros",
+  },
+  auth: {
+    login: {
+      title: "Bienvenido de nuevo",
+      subtitle: "Entra para gestionar tus eventos.",
+      submit: "Iniciar sesión",
+      noAccount: "¿No tienes cuenta?",
+      signupLink: "Crear cuenta",
+      forgot: "¿Olvidaste tu contraseña?",
+      magicTab: "Enlace mágico",
+      passwordTab: "Contraseña",
+      magicHint: "Te enviamos un enlace para entrar sin contraseña.",
+      magicSubmit: "Enviarme el enlace",
+      magicSent: "¡Listo! Revisa tu correo y abre el enlace para entrar.",
+      callbackError: "No pudimos completar el acceso. Intenta de nuevo.",
+    },
+    signup: {
+      title: "Crea tu cuenta",
+      subtitle: "Tu primer evento está a minutos de existir.",
+      submit: "Crear cuenta",
+      hasAccount: "¿Ya tienes cuenta?",
+      loginLink: "Iniciar sesión",
+      confirmSent: "¡Casi listo! Te enviamos un correo para confirmar tu cuenta.",
+      terms: "Al crear tu cuenta aceptas nuestros Términos y la Política de privacidad.",
+    },
+    fields: {
+      email: "Correo electrónico",
+      password: "Contraseña",
+      passwordNew: "Nueva contraseña",
+      displayName: "Tu nombre",
+    },
+    google: "Continuar con Google",
+    divider: "o",
+    forgot: {
+      title: "Recuperar contraseña",
+      subtitle: "Te enviamos un enlace para restablecerla.",
+      submit: "Enviar enlace",
+      sent: "Si el correo existe, recibirás un enlace en unos minutos.",
+      back: "Volver a iniciar sesión",
+    },
+    reset: {
+      title: "Nueva contraseña",
+      subtitle: "Elige una contraseña segura de al menos 8 caracteres.",
+      submit: "Guardar contraseña",
+      done: "Contraseña actualizada. Redirigiendo…",
+    },
+    onboarding: {
+      title: "Cuéntanos de ti",
+      subtitle: "Así personalizamos tu experiencia.",
+      nameLabel: "¿Cómo te llamas?",
+      namePlaceholder: "Tu nombre",
+      submit: "Continuar",
+    },
+    errors: {
+      invalidCredentials: "Correo o contraseña incorrectos.",
+      emailTaken: "Ya existe una cuenta con este correo.",
+      weakPassword: "La contraseña debe tener al menos 8 caracteres.",
+      generic: "Algo salió mal. Intenta de nuevo.",
+      rateLimited: "Demasiados intentos. Espera un momento e intenta de nuevo.",
+    },
+    signOut: "Cerrar sesión",
+  },
+  dashboard: {
+    title: "Panel",
+    welcome: "Hola",
+    emptyTitle: "Aún no tienes eventos",
+    emptySubtitle: "Crea tu primer evento y compártelo en minutos.",
+    createEvent: "Crear evento",
+    nav: {
+      events: "Eventos",
+      settings: "Configuración",
+      team: "Equipo",
+    },
+  },
+  events: {
+    listTitle: "Tus eventos",
+    newEvent: "Nuevo evento",
+    status: {
+      draft: "Borrador",
+      checkout_pending: "Pago pendiente",
+      paid: "Pagado",
+      published: "Publicado",
+      completed: "Finalizado",
+      cancelled: "Cancelado",
+      deletion_pending: "Por eliminar",
+    },
+    wizard: {
+      title: "Crea tu evento",
+      back: "Atrás",
+      next: "Continuar",
+      create: "Crear evento",
+      creating: "Creando…",
+      steps: {
+        type: {
+          title: "¿Qué van a celebrar?",
+          subtitle: "Esto nos ayuda a sugerir el diseño perfecto.",
+        },
+        name: {
+          title: "Dale un nombre a tu evento",
+          subtitle: "Así aparecerá en la invitación.",
+          label: "Nombre del evento",
+          placeholder: "El cumpleaños de Emma",
+        },
+        when: {
+          title: "¿Cuándo es?",
+          subtitle: "Los recordatorios se programan según esta fecha y zona horaria.",
+          dateLabel: "Fecha",
+          timeLabel: "Hora",
+          timezoneLabel: "Zona horaria",
+        },
+        where: {
+          title: "¿Dónde será?",
+          subtitle: "Puedes cambiarlo o dejarlo vacío por ahora.",
+          venueLabel: "Nombre del lugar",
+          venuePlaceholder: "Jardín Las Rosas",
+          addressLabel: "Dirección",
+          addressPlaceholder: "Calle, número, ciudad",
+        },
+        how: {
+          title: "Idioma y confirmaciones",
+          subtitle: "Cómo verán y responderán tus invitados.",
+          localeLabel: "Idioma de la invitación",
+          rsvpLabel: "¿Cómo confirmarán asistencia?",
+          rsvpModes: {
+            open: {
+              name: "Registro abierto",
+              description: "Cualquiera con el enlace puede confirmar.",
+            },
+            guest_list: {
+              name: "Lista de invitados",
+              description: "Solo personas en tu lista pueden confirmar.",
+            },
+            unique_token: {
+              name: "Invitación personal",
+              description: "Cada invitado recibe un enlace único e intransferible.",
+            },
+          },
+        },
+        pkg: {
+          title: "Elige tu paquete",
+          subtitle: "Un solo pago por evento. Podrás mejorar a Luxe después.",
+        },
+      },
+      types: {
+        birthday: "Cumpleaños",
+        wedding: "Boda",
+        baby_shower: "Baby shower",
+        graduation: "Graduación",
+        corporate: "Corporativo",
+        other: "Otro",
+      },
+      errors: {
+        generic: "No pudimos crear el evento. Intenta de nuevo.",
+        invalidDate: "La fecha debe ser en el futuro.",
+      },
+    },
+    detail: {
+      overview: "Resumen",
+      publicPage: "Página pública",
+      copyLink: "Copiar enlace",
+      guests: "Invitados",
+      when: "Fecha",
+      where: "Lugar",
+      packageLabel: "Paquete",
+      noPackage: "Sin paquete",
+      draftNotice: "Tu evento es un borrador. Complétalo y publícalo cuando esté listo.",
+      paymentPendingNotice: "El pago está pendiente. Los precios se activarán próximamente.",
+    },
+  },
+  footer: {
+    tagline: "Invitaciones digitales para momentos inolvidables.",
+    product: "Producto",
+    company: "Compañía",
+    legal: "Legal",
+    links: {
+      packages: "Paquetes",
+      howItWorks: "Cómo funciona",
+      login: "Iniciar sesión",
+      contact: "Contacto",
+      privacy: "Privacidad",
+      terms: "Términos",
+      contentPolicy: "Política de contenido",
+      refundPolicy: "Reembolsos",
+    },
+    rights: "Todos los derechos reservados.",
+  },
+};
+
+export default es;

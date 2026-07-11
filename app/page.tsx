@@ -1,18 +1,43 @@
-const features = ["Invitaciones", "RSVP", "Recordatorios", "Recuerdos"];
+import { SiteHeader } from "@/components/marketing/site-header";
+import { SiteFooter } from "@/components/marketing/site-footer";
+import { Hero } from "@/components/marketing/hero";
+import { Features, UseCases, HowItWorks, FinalCta } from "@/components/marketing/sections";
+import { PackagesSection } from "@/components/marketing/packages-section";
+import { FaqSection } from "@/components/marketing/faq-section";
+import { getDictionary } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n/server";
+import { brand } from "@/lib/brand";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const locale = await getLocale();
+  const dict = getDictionary(locale);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: brand.name,
+    url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+    description: dict.hero.subtitle,
+    inLanguage: locale,
+  };
+
   return (
-    <main style={{ display: "grid", placeItems: "center", padding: "4rem 1.5rem", textAlign: "center" }}>
-      <section style={{ maxWidth: 880 }}>
-        <p style={{ color: "var(--gold)", letterSpacing: ".2em", textTransform: "uppercase" }}>Para cada celebración</p>
-        <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(3rem, 8vw, 6.5rem)", lineHeight: 1, margin: "1rem 0" }}>
-          Every moment deserves to be remembered.
-        </h1>
-        <p style={{ fontSize: "1.15rem", opacity: .76 }}>Beautiful invitations. Effortless planning. Unforgettable celebrations.</p>
-        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: ".75rem", marginTop: "2.5rem" }}>
-          {features.map((feature) => <span key={feature} style={{ border: "1px solid var(--warm-taupe)", borderRadius: 999, padding: ".65rem 1rem" }}>{feature}</span>)}
-        </div>
-      </section>
-    </main>
+    <>
+      <SiteHeader dict={dict} locale={locale} />
+      <main>
+        <Hero dict={dict} />
+        <Features dict={dict} />
+        <UseCases dict={dict} />
+        <HowItWorks dict={dict} />
+        <PackagesSection dict={dict} locale={locale} />
+        <FaqSection dict={dict} />
+        <FinalCta dict={dict} />
+      </main>
+      <SiteFooter dict={dict} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+    </>
   );
 }

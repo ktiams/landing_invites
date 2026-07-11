@@ -1,16 +1,204 @@
-:root {
-  --sage-mist: #dce7dc;
-  --soft-sage: #bfd4c1;
-  --blush: #f6d7d9;
-  --lavender: #dccef0;
-  --cream: #f7f3e9;
-  --warm-taupe: #cdbfaf;
-  --ink: #243126;
-  --gold: #b7832f;
+@import "tailwindcss";
+
+/*
+  Senzai Digital Invitations — Design System
+  Derived from moodboard_1.png: sage/blush/lavender/cream palette,
+  deep-forest ink, gold accent, Playfair Display + Poppins,
+  soft textures and embossed 3D buttons.
+*/
+
+@theme {
+  /* ---- Brand palette (raw swatches from the moodboard) ---- */
+  --color-sage-mist: #dce7dc;
+  --color-blush: #f6d7d9;
+  --color-lavender: #dccef0;
+  --color-cream: #f7f3e9;
+  --color-warm-taupe: #cdbfaf;
+
+  /* ---- Sage (primary brand green) ---- */
+  --color-sage-50: #f2f6f2;
+  --color-sage-100: #e3ece4;
+  --color-sage-200: #cfdfd0;
+  --color-sage-300: #bfd4c1;
+  --color-sage-400: #9cbaa0;
+  --color-sage-500: #7a9c80;
+  --color-sage-600: #5f7f66;
+  --color-sage-700: #4b6551;
+  --color-sage-800: #3b4f40;
+  --color-sage-900: #2f3f33;
+  --color-sage-950: #243126;
+
+  /* ---- Gold (accent / calls to action) ---- */
+  --color-gold-50: #faf5ea;
+  --color-gold-100: #f3e6c8;
+  --color-gold-200: #e7cd94;
+  --color-gold-300: #d9b264;
+  --color-gold-400: #c99a44;
+  --color-gold-500: #b7832f;
+  --color-gold-600: #9c6d26;
+  --color-gold-700: #7d5620;
+  --color-gold-800: #63441f;
+  --color-gold-900: #52391d;
+
+  /* ---- Neutrals (cream / taupe / ink) ---- */
+  --color-ink: #243126;
+  --color-ink-soft: #3b4f40;
+  --color-muted: #6d7a6f;
+  --color-parchment: #fbf8f1;
+  --color-sand: #efe8d8;
+  --color-line: #e3dccb;
+
+  /* ---- Semantic ---- */
+  --color-background: #f7f3e9;
+  --color-surface: #fbf8f1;
+  --color-primary: #5f7f66;
+  --color-primary-foreground: #f7f3e9;
+  --color-accent: #b7832f;
+  --color-accent-foreground: #2b2109;
+  --color-foreground: #243126;
+  --color-success: #4b6551;
+  --color-warning: #b7832f;
+  --color-danger: #9e4a3f;
+  --color-danger-soft: #f3d9d4;
+
+  /* ---- Typography ---- */
+  --font-sans: var(--font-body), "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  /* ---- Radii ---- */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-pill: 999px;
+
+  /* ---- Elevation ---- */
+  --shadow-soft: 0 1px 2px rgba(36, 49, 38, 0.04), 0 8px 24px -12px rgba(36, 49, 38, 0.14);
+  --shadow-card: 0 1px 3px rgba(36, 49, 38, 0.05), 0 18px 40px -24px rgba(36, 49, 38, 0.22);
+  --shadow-lifted: 0 2px 6px rgba(36, 49, 38, 0.06), 0 30px 60px -30px rgba(36, 49, 38, 0.28);
+  --shadow-ring: 0 0 0 4px rgba(95, 127, 102, 0.16);
+
+  /* ---- Motion ---- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-up: fade-up 0.7s var(--ease-out-soft) both;
+  --animate-fade-in: fade-in 0.6s var(--ease-out-soft) both;
 }
 
-* { box-sizing: border-box; }
-html { background: var(--cream); color: var(--ink); }
-body { margin: 0; font-family: Arial, sans-serif; }
-a { color: inherit; }
-main { min-height: 100vh; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    min-height: 100vh;
+    /* Faint organic texture: layered radial washes echoing the moodboard */
+    background-image:
+      radial-gradient(ellipse 80% 55% at 12% -5%, rgba(220, 231, 220, 0.55), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 100% 0%, rgba(220, 206, 240, 0.35), transparent 55%),
+      radial-gradient(ellipse 90% 60% at 50% 105%, rgba(246, 215, 217, 0.28), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-gold-300) 55%, transparent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-warm-taupe) 70%, transparent);
+    border: 3px solid var(--color-background);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-warm-taupe);
+  }
+}
+
+@layer components {
+  /* Kicker / eyebrow label used across marketing + app section headers */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-gold-600);
+  }
+
+  /* Signature embossed 3D surface (buttons, chips). Compose with a bg gradient. */
+  .emboss {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -2px 3px rgba(36, 49, 38, 0.18),
+      0 2px 4px rgba(36, 49, 38, 0.12),
+      0 10px 22px -12px rgba(36, 49, 38, 0.4);
+  }
+  .emboss-pressed {
+    box-shadow:
+      inset 0 2px 4px rgba(36, 49, 38, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  /* Frosted panel used for cards over textured backgrounds */
+  .panel-glass {
+    background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+    backdrop-filter: blur(10px) saturate(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
