@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarDays, ExternalLink, MapPin, Package as PackageIcon } from "lucide-react";
+import { CalendarDays, ExternalLink, MapPin, Package as PackageIcon } from "lucide-react";
 import { createUserClient } from "@/lib/supabase/server";
 import { EventStatusBadge } from "@/components/events/status-badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -42,15 +41,7 @@ export default async function EventDetailPage({
 
   return (
     <div>
-      <Link
-        href="/dashboard/events"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-ink"
-      >
-        <ArrowLeft className="size-4" />
-        {dict.events.listTitle}
-      </Link>
-
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <h1 className="font-serif text-3xl text-ink">{event.title}</h1>
         <EventStatusBadge status={event.status} dict={dict} />
       </div>

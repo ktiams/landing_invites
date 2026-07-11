@@ -181,8 +181,8 @@
 ## Fase 9 — Invitados y RSVP
 
 ### 9.1 Gestión de invitados
-- [ ] Alta manual, importación CSV, edición, eliminación, exportación CSV.
-- [ ] Cupo individual de acompañantes, generación de tokens, invitación por email.
+- [x] Alta manual, importación CSV (upsert por email, filas inválidas omitidas), eliminación con confirmación, exportación CSV con estado RSVP. Pendiente: edición inline.
+- [x] Cupo individual de acompañantes y generación de enlaces token (hash-only, se muestran una vez). Pendiente: invitación por email (Fase 12).
 
 ### 9.2 Tres modos RSVP
 - [x] Registro abierto / validación contra lista / token único (API + formulario público verificados; sin token → 401).
@@ -193,7 +193,7 @@
 ### 9.4 Seguridad
 - [ ] Rate limiting, captcha/Turnstile si aparece abuso, token hasheado, validación server-side, prevención de duplicados, auditoría.
 
-- [ ] Rutas: `/e/[slug]/rsvp`, `/dashboard/events/[eventId]/guests`, `/dashboard/events/[eventId]/rsvps`
+- [x] Rutas: `/e/[slug]/rsvp`, `/dashboard/events/[eventId]/guests`, `/dashboard/events/[eventId]/rsvps` (+tabs de navegación del evento)
 
 **Criterio de aceptación:** los tres modos funcionan, se respetan los cupos y el dashboard refleja las respuestas en tiempo real.
 
