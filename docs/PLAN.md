@@ -115,11 +115,11 @@
 
 ## Fase 5 — Hosts y colaboradores
 
-- [ ] Perfil del host, configuración del negocio, preferencias de idioma.
-- [ ] Invitar hasta dos colaboradores; aceptar invitaciones; revocar acceso.
-- [ ] Restricciones: sin acceso a facturación ni eliminación de eventos.
-- [ ] Auditoría de invitaciones y permisos.
-- [ ] Rutas: `/dashboard/settings`, `/dashboard/team`, `/dashboard/team/invitations/[token]`
+- [x] Perfil del host, nombre del negocio (solo owner) y preferencia de idioma en `/dashboard/settings`.
+- [x] Invitar hasta 2 colaboradores (enlace con token hasheado, expira 7 días, límite owner+trigger BD); aceptar con verificación de email; revocar. **Requiere aplicar migración 0003_host_invitations.sql.**
+- [x] Restricciones: revocación/invitación owner-only por RLS; UI de facturación/eliminación aún no existe (aplicar el check de rol al construirlas en Fases 7/15).
+- [x] Auditoría: `team.invitation_created/revoked/accepted`, `team.collaborator_removed`.
+- [x] Rutas: `/dashboard/settings`, `/dashboard/team`, `/dashboard/team/invitations/[token]` + nav del dashboard.
 
 **Criterio de aceptación:** el host invita exactamente dos colaboradores que operan eventos sin acceder a áreas restringidas.
 
@@ -240,14 +240,14 @@
 
 ## Fase 13 — Check-in QR
 
-- [ ] QR individual por invitado (+ acompañantes si se requiere).
-- [ ] Escáner desde móvil con confirmación visual.
-- [ ] Evitar doble check-in; corrección manual; reversión auditada.
-- [ ] Búsqueda manual cuando falle el QR.
-- [ ] Funcionamiento razonable con conectividad inestable.
-- [ ] Rutas: `/dashboard/events/[eventId]/check-in`, `/e/[slug]/check-in/[token]`, `/api/events/[eventId]/check-in`
+- [x] QR individual por invitado (pase `/e/[slug]/check-in/[token]` con SVG server-side; acompañantes se registran manualmente bajo su invitado).
+- [x] Escáner desde móvil (BarcodeDetector nativo con degradación a búsqueda manual) con confirmación visual.
+- [x] Doble check-in imposible (constraint único → 409 con hora original); corrección manual; reversión auditada (`checkin.reverted`).
+- [x] Búsqueda manual por nombre (invitados y acompañantes).
+- [ ] Modo offline/conectividad inestable robusto (cola local pendiente).
+- [x] Rutas: `/dashboard/events/[eventId]/check-in`, `/e/[slug]/check-in/[token]`, `/api/events/[eventId]/check-in`
 
-**Criterio de aceptación:** escanear dos veces el mismo QR no duplica asistencia; un operador puede corregir errores.
+**Criterio de aceptación:** escanear dos veces el mismo QR no duplica asistencia; un operador puede corregir errores. ✓ verificado (409 already_checked_in + undo)
 
 ---
 

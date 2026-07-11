@@ -26,9 +26,31 @@ export default async function DashboardLayout({ children }: { children: React.Re
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-line/70 bg-surface/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-          <Link href="/dashboard">
-            <Logo />
-          </Link>
+          <div className="flex items-center gap-6">
+            <Link href="/dashboard">
+              <Logo />
+            </Link>
+            <nav className="hidden items-center gap-1 sm:flex">
+              <Link
+                href="/dashboard/events"
+                className="rounded-pill px-3 py-1.5 text-sm font-medium text-ink-soft transition-colors hover:bg-sage-100/60 hover:text-ink"
+              >
+                {dict.team.nav.events}
+              </Link>
+              <Link
+                href="/dashboard/team"
+                className="rounded-pill px-3 py-1.5 text-sm font-medium text-ink-soft transition-colors hover:bg-sage-100/60 hover:text-ink"
+              >
+                {dict.team.nav.team}
+              </Link>
+              <Link
+                href="/dashboard/settings"
+                className="rounded-pill px-3 py-1.5 text-sm font-medium text-ink-soft transition-colors hover:bg-sage-100/60 hover:text-ink"
+              >
+                {dict.team.nav.settings}
+              </Link>
+            </nav>
+          </div>
           <div className="flex items-center gap-3">
             <LocaleSwitcher current={locale} />
             <form action={signOut}>

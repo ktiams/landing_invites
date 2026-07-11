@@ -42,6 +42,7 @@ export default async function EventLayout({
           guests: dict.guests.tabGuests,
           rsvps: dict.guests.tabRsvps,
           costs: dict.costs.tab,
+          checkin: dict.checkin.tab,
         }}
       />
 

@@ -9,7 +9,7 @@ export function EventTabs({
   labels,
 }: {
   eventId: string;
-  labels: { overview: string; guests: string; rsvps: string; costs: string };
+  labels: { overview: string; guests: string; rsvps: string; costs: string; checkin: string };
 }) {
   const pathname = usePathname();
   const base = `/dashboard/events/${eventId}`;
@@ -18,6 +18,7 @@ export function EventTabs({
     { href: base, label: labels.overview, exact: true },
     { href: `${base}/guests`, label: labels.guests, exact: false },
     { href: `${base}/rsvps`, label: labels.rsvps, exact: false },
+    { href: `${base}/check-in`, label: labels.checkin, exact: false },
     { href: `${base}/costs`, label: labels.costs, exact: false },
   ];
 
