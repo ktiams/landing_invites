@@ -12,6 +12,9 @@ type Role = "center" | "left" | "right" | "back";
 type Slide = {
   id: string;
   src: string;
+  videoSrc?: string;
+  /** Native media ratio used to avoid cropping videos inside the phone. */
+  frameRatio?: string;
   /** Giant ghost word behind the phones. */
   ghost: { es: string; en: string };
   /** Event name shown on the active phone + switcher. */
@@ -30,6 +33,8 @@ const SLIDES: Slide[] = [
   {
     id: "boda",
     src: "/brand/invitations/boda.png",
+    videoSrc: "/brand/invitations/wedding_scroll.mp4",
+    frameRatio: "492 / 946",
     ghost: { es: "BODAS", en: "WEDDINGS" },
     name: { es: "Boda", en: "Wedding" },
     when: "12 · 09 · 2026",
@@ -40,6 +45,8 @@ const SLIDES: Slide[] = [
   {
     id: "cumple",
     src: "/brand/invitations/cumple.png",
+    videoSrc: "/brand/invitations/cumple_charlotta.mp4",
+    frameRatio: "526 / 882",
     ghost: { es: "CUMPLEAÑOS", en: "BIRTHDAYS" },
     name: { es: "Cumpleaños", en: "Birthday" },
     when: "05 · 07 · 2026",
@@ -48,18 +55,10 @@ const SLIDES: Slide[] = [
     object: "50% 44%",
   },
   {
-    id: "baby",
-    src: "/brand/invitations/babyshower.png",
-    ghost: { es: "BABY SHOWER", en: "BABY SHOWER" },
-    name: { es: "Baby shower", en: "Baby shower" },
-    when: "20 · 08 · 2026",
-    bg: "#e5d9c5",
-    glow: "rgba(205,191,175,0.44)",
-    object: "45% 38%",
-  },
-  {
     id: "quince",
     src: "/brand/invitations/quince.png",
+    videoSrc: "/brand/invitations/quinceanera_scrollvideo.mp4",
+    frameRatio: "632 / 946",
     ghost: { es: "QUINCE", en: "SWEET XV" },
     name: { es: "Quinceañera", en: "Quinceañera" },
     when: "18 · 10 · 2026",
@@ -74,10 +73,10 @@ const DURATION = 700;
 const GRAIN =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E\")";
 
-function phoneLayout(role: Role, isMobile: boolean): CSSProperties {
+function phoneLayout(role: Role, isMobile: boolean, frameRatio = "0.5 / 1"): CSSProperties {
   const base: CSSProperties = {
     position: "absolute",
-    aspectRatio: "0.5 / 1",
+    aspectRatio: frameRatio,
     left: "50%",
     transform: "translateX(-50%)",
     transition: [
@@ -104,8 +103,23 @@ function phoneLayout(role: Role, isMobile: boolean): CSSProperties {
 }
 
 function Phone({ slide, role, isMobile, isCenter, kicker, name }: { slide: Slide; role: Role; isMobile: boolean; isCenter: boolean; kicker: string; name: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (isCenter) {
+      video.currentTime = 0;
+      void video.play().catch(() => undefined);
+    } else {
+      video.pause();
+      video.currentTime = 0;
+    }
+  }, [isCenter]);
+
   return (
-    <div style={phoneLayout(role, isMobile)}>
+    <div style={phoneLayout(role, isMobile, slide.frameRatio)}>
       <div
         style={{
           position: "relative",
@@ -118,16 +132,31 @@ function Phone({ slide, role, isMobile, isCenter, kicker, name }: { slide: Slide
         }}
       >
         <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: "min(2rem, 6.4%)", overflow: "hidden", backgroundColor: "var(--color-parchment)" }}>
-          <Image
-            src={slide.src}
-            alt={name}
-            fill
-            draggable={false}
-            priority={slide.id === "boda"}
-            loading={slide.id === "boda" ? undefined : "eager"}
-            sizes="(max-width: 640px) 60vw, 380px"
-            style={{ objectFit: "cover", objectPosition: slide.object }}
-          />
+          {slide.videoSrc ? (
+            <video
+              ref={videoRef}
+              src={slide.videoSrc}
+              poster={slide.src}
+              aria-label={name}
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              className="absolute inset-0 size-full object-cover"
+              style={{ objectPosition: "center center" }}
+            />
+          ) : (
+            <Image
+              src={slide.src}
+              alt={name}
+              fill
+              draggable={false}
+              priority={slide.id === "boda"}
+              loading={slide.id === "boda" ? undefined : "eager"}
+              sizes="(max-width: 640px) 60vw, 380px"
+              style={{ objectFit: "cover", objectPosition: slide.object }}
+            />
+          )}
           <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(24,30,22,.62), rgba(24,30,22,.05) 40%, transparent 60%)" }} />
           {/* notch */}
           <div aria-hidden style={{ position: "absolute", top: "3%", left: "50%", transform: "translateX(-50%)", width: "27%", height: "min(1.05rem, 2.5%)", borderRadius: "999px", background: "#141a15" }} />
@@ -238,7 +267,12 @@ export function Hero({ dict, locale = "es" }: { dict: Dictionary; locale?: strin
       <div className="absolute left-1/2 top-20 z-40 w-[min(88vw,22rem)] -translate-x-1/2 text-center sm:left-10 sm:top-auto sm:bottom-12 sm:translate-x-0 sm:text-left lg:left-16">
         <p className="text-2xs font-semibold uppercase tracking-[0.28em] text-gold-700">{h.eyebrow}</p>
         <h1 className="mt-3 font-serif text-[clamp(1.9rem,3.2vw,3rem)] font-medium leading-[1.02] tracking-[-0.02em] text-ink">{h.title}</h1>
-        <p className="mt-4 hidden text-sm leading-6 text-ink-soft/90 sm:block">{es ? "Invitaciones digitales preciosas, RSVP sin fricción y recuerdos que se guardan solos." : "Beautiful digital invitations, effortless RSVP and memories that save themselves."}</p>
+        <div className="mt-4 hidden sm:block">
+          <p className="font-serif text-xl font-semibold leading-tight text-ink">
+            <span className="border-b-2 border-gold-500 pb-0.5">{h.customTitle}</span>
+          </p>
+          <p className="mt-2 max-w-xs text-xs font-medium leading-5 text-ink-soft/90">{h.customSubtitle}</p>
+        </div>
         <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:items-center">
           <Link href="/signup" className={`${buttonVariants({ variant: "primary", size: "lg" })} group`}>
             {h.ctaPrimary}

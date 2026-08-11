@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Check, Sparkles } from "lucide-react";
+import { Check, MapPin, Sparkles } from "lucide-react";
 import { Container, Section } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { SectionHeading } from "./sections";
+import { Reveal } from "./reveal";
 import { formatPrice, cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
@@ -33,6 +34,8 @@ export function PackagesSection({
       featured: false,
       cta: p.cta,
       ctaVariant: "cream" as const,
+      badge: null,
+      badgeIcon: Sparkles,
     },
     {
       key: "luxe" as const,
@@ -41,6 +44,18 @@ export function PackagesSection({
       featured: true,
       cta: p.ctaLuxe,
       ctaVariant: "primary" as const,
+      badge: p.mostPopular,
+      badgeIcon: Sparkles,
+    },
+    {
+      key: "destination" as const,
+      plan: p.destination,
+      priceCents: null,
+      featured: false,
+      cta: p.destination.cta,
+      ctaVariant: "cream" as const,
+      badge: p.destination.badge,
+      badgeIcon: MapPin,
     },
   ];
 
@@ -48,23 +63,24 @@ export function PackagesSection({
     <Section id="packages">
       <Container>
         <SectionHeading eyebrow={p.eyebrow} title={p.title} subtitle={p.subtitle} />
-        <div className="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
-          {tiers.map((tier) => {
+        <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {tiers.map((tier, i) => {
             const price = formatPrice(tier.priceCents, { locale, fallback: "" });
+            const BadgeIcon = tier.badgeIcon;
             return (
+              <Reveal key={tier.key} index={i} className="h-full">
               <div
-                key={tier.key}
                 className={cn(
-                  "relative flex flex-col rounded-[1.75rem] border bg-surface p-8 transition-transform duration-300 hover:-translate-y-1",
+                  "relative flex h-full flex-col rounded-[1.75rem] border bg-surface p-8 transition-transform duration-300 hover:-translate-y-1",
                   tier.featured
                     ? "border-gold-300 shadow-[var(--shadow-lifted)] ring-1 ring-gold-200"
                     : "border-line/80 shadow-[var(--shadow-card)]",
                 )}
               >
-                {tier.featured && (
+                {tier.badge && (
                   <Badge variant="gold" size="md" className="absolute -top-3 left-8 shadow-sm">
-                    <Sparkles className="size-3.5" />
-                    {p.mostPopular}
+                    <BadgeIcon className="size-3.5" />
+                    {tier.badge}
                   </Badge>
                 )}
 
@@ -105,6 +121,7 @@ export function PackagesSection({
                   {tier.cta}
                 </Link>
               </div>
+              </Reveal>
             );
           })}
         </div>

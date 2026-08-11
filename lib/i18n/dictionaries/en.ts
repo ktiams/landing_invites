@@ -13,7 +13,9 @@ const en: typeof es = {
     eyebrow: "For every celebration",
     title: "Every moment deserves to be remembered.",
     subtitle:
-      "Beautiful digital invitations, frictionless RSVPs, and memories that collect themselves. Create unforgettable events without spreadsheets or group-chat chaos.",
+      "100% custom digital invitations, designed from scratch for every celebration. No pre-made templates.",
+    customTitle: "100% custom invitations",
+    customSubtitle: "Designed from scratch for your celebration. Never from a template.",
     ctaPrimary: "Create my event",
     ctaSecondary: "See how it works",
     trust: "No apps to install · Share on WhatsApp · Ready in minutes",
@@ -106,6 +108,19 @@ const en: typeof es = {
           "Priority support",
         ],
       },
+    },
+    destination: {
+      badge: "Add-on",
+      name: "Destination",
+      tagline: "Turn your invitation into a travel guide with helpful recommendations near the venue.",
+      cta: "Add Destination",
+      features: [
+        "Hotels and places to stay",
+        "Weather and seasonal guidance",
+        "Attractions and local sights",
+        "Airports and transportation options",
+        "Nearby restaurants and experiences",
+      ],
     },
   },
   faq: {

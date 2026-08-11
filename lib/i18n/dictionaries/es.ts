@@ -11,7 +11,9 @@ const es = {
     eyebrow: "Para cada celebración",
     title: "Cada momento merece ser recordado.",
     subtitle:
-      "Invitaciones digitales preciosas, RSVP sin fricción y recuerdos que se guardan solos. Crea eventos inolvidables sin hojas de cálculo ni caos de grupo.",
+      "Invitaciones digitales 100% customizadas, diseñadas desde cero para cada celebración. Sin templates prediseñados.",
+    customTitle: "Invitaciones 100% customizadas",
+    customSubtitle: "Diseñadas desde cero para tu celebración. Nunca desde un template.",
     ctaPrimary: "Crear mi evento",
     ctaSecondary: "Ver cómo funciona",
     trust: "Sin apps que instalar · Se comparte por WhatsApp · Listo en minutos",
@@ -104,6 +106,19 @@ const es = {
           "Soporte prioritario",
         ],
       },
+    },
+    destination: {
+      badge: "Add-on",
+      name: "Destination",
+      tagline: "Convierte la invitación en la guía de viaje de tus invitados, con recomendaciones útiles cerca del venue.",
+      cta: "Añadir Destination",
+      features: [
+        "Hoteles y opciones de hospedaje",
+        "Clima y recomendaciones de temporada",
+        "Atracciones y lugares turísticos",
+        "Aeropuertos y opciones de traslado",
+        "Restaurantes y experiencias cercanas",
+      ],
     },
   },
   faq: {
