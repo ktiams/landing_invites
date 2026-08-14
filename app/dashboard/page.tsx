@@ -17,7 +17,7 @@ export default async function DashboardPage() {
   ]);
   const firstName=profile?.display_name?.split(" ")[0]??""; const eventRows=events??[]; const guestRows=guests??[]; const rsvpRows=rsvps??[]; const photoRows=photos??[];
   const activeEvents=eventRows.filter(e=>!["completed","cancelled","deletion_pending"].includes(e.status)).length;
-  const attending=rsvpRows.filter(r=>r.status==="attending").length; const responses=rsvpRows.filter(r=>r.status!=="pending").length; const responseRate=guestRows.length?Math.round(responses/guestRows.length*100):0;
+  const responses=rsvpRows.filter(r=>r.status!=="pending").length; const responseRate=guestRows.length?Math.round(responses/guestRows.length*100):0;
   const isEs=locale==="es"; const nextEvent=eventRows.find(e=>new Date(e.starts_at)>=new Date())??eventRows[0]; const nextGuestCount=nextEvent?guestRows.filter(g=>g.event_id===nextEvent.id).length:0;
   const stats=[{label:isEs?"Eventos activos":"Active events",value:activeEvents,icon:CalendarDays,tone:"sage"},{label:isEs?"Invitados":"Guests",value:guestRows.length,icon:Users,tone:"blush"},{label:"RSVP",value:`${responseRate}%`,icon:CheckCircle2,tone:"lavender"},{label:isEs?"Fotos":"Photos",value:photoRows.length,icon:Camera,tone:"gold"}];
   const activityLabel=(action:string)=>{if(action.includes("guest"))return isEs?"Invitado agregado":"Guest added";if(action.includes("rsvp"))return isEs?"RSVP recibido":"RSVP received";if(action.includes("invitation"))return isEs?"Invitación enviada":"Invitation sent";if(action.includes("photo"))return isEs?"Foto compartida":"Photo shared";return isEs?"Evento actualizado":"Event updated";};

@@ -8,10 +8,11 @@ export default async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    /*
-     * Run on everything except static assets and public files.
-     * API routes handle their own auth (webhooks verify signatures).
-     */
-    "/((?!_next/static|_next/image|favicon.ico|api/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/dashboard/:path*",
+    "/admin/:path*",
+    "/onboarding",
+    "/login",
+    "/signup",
+    "/forgot-password",
   ],
 };

@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createUserClient } from "@/lib/supabase/server";
 import { hashGuestToken } from "@/lib/guest-token";
-import { getServerEnv } from "@/lib/env";
+import { getPublicAppUrl } from "@/lib/env";
 
 /*
  * All writes run through the user's RLS-scoped client: guests_event_members
@@ -88,7 +88,7 @@ export async function generateGuestLink(eventId: string, guestId: string): Promi
     .maybeSingle();
   if (error || !data) return { ok: false, error: "generic" };
 
-  const base = getServerEnv().NEXT_PUBLIC_APP_URL;
+  const base = getPublicAppUrl();
   revalidatePath(`/dashboard/events/${eventId}/guests`);
   return { ok: true, link: `${base}/e/${event.slug}/rsvp?t=${token}` };
 }

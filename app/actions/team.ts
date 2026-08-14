@@ -6,7 +6,7 @@ import { z } from "zod";
 import { createUserClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hashGuestToken } from "@/lib/guest-token";
-import { getServerEnv } from "@/lib/env";
+import { getPublicAppUrl } from "@/lib/env";
 
 const INVITATION_DAYS = 7;
 const MAX_COLLABORATORS = 2;
@@ -75,7 +75,7 @@ export async function inviteCollaborator(formData: FormData): Promise<InviteResu
   revalidatePath("/dashboard/team");
   return {
     ok: true,
-    link: `${getServerEnv().NEXT_PUBLIC_APP_URL}/dashboard/team/invitations/${token}`,
+    link: `${getPublicAppUrl()}/dashboard/team/invitations/${token}`,
   };
 }
 

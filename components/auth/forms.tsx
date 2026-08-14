@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { safeInternalPath } from "@/lib/navigation";
 import type { Dictionary } from "@/lib/i18n";
 
 type AuthDict = Dictionary["auth"];
@@ -83,6 +84,7 @@ export function LoginForm({ dict }: { dict: AuthDict }) {
   const searchParams = useSearchParams();
   const next = searchParams.get("next") ?? "/dashboard";
   const callbackError = searchParams.get("error") === "auth_callback";
+  const configurationError = searchParams.get("error") === "configuration";
 
   const [mode, setMode] = useState<"password" | "magic">("password");
   const [loading, setLoading] = useState(false);
@@ -115,7 +117,7 @@ export function LoginForm({ dict }: { dict: AuthDict }) {
       setError(mapAuthError(error.message, dict.errors));
       return;
     }
-    router.push(next.startsWith("/") ? (next as "/dashboard") : "/dashboard");
+    router.push(safeInternalPath(next) as "/dashboard");
     router.refresh();
   }
 
@@ -127,6 +129,7 @@ export function LoginForm({ dict }: { dict: AuthDict }) {
       </div>
 
       {callbackError && <Notice tone="error">{dict.login.callbackError}</Notice>}
+      {configurationError && <Notice tone="error">{dict.errors.generic}</Notice>}
 
       <GoogleButton dict={dict} next={next} />
       <Divider label={dict.divider} />
@@ -197,6 +200,7 @@ export function LoginForm({ dict }: { dict: AuthDict }) {
 }
 
 export function SignupForm({ dict }: { dict: AuthDict }) {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmSent, setConfirmSent] = useState(false);
@@ -228,7 +232,7 @@ export function SignupForm({ dict }: { dict: AuthDict }) {
     }
     // With email confirmation enabled, no session is returned yet.
     if (data.user && !data.session) setConfirmSent(true);
-    else window.location.assign("/auth/callback?next=/dashboard");
+    else router.push("/auth/callback?next=/dashboard");
   }
 
   return (

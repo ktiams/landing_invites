@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { getServerEnv } from "@/lib/env";
+import { getPublicAppUrl } from "@/lib/env";
 import { apiError } from "@/lib/http";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createUserClient } from "@/lib/supabase/server";
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     }).select("id").single();
     if (orderError) throw orderError;
 
-    const env = getServerEnv();
+    const appUrl = getPublicAppUrl();
     const session = await getStripe().checkout.sessions.create({
       mode: "payment",
       client_reference_id: order.id,
@@ -54,8 +54,8 @@ export async function POST(request: Request) {
       }],
       metadata: { order_id: order.id, event_id: event.id, host_id: event.host_id },
       payment_intent_data: { metadata: { order_id: order.id, event_id: event.id, host_id: event.host_id } },
-      success_url: `${env.NEXT_PUBLIC_APP_URL}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${env.NEXT_PUBLIC_APP_URL}/dashboard/events/${event.id}`,
+      success_url: `${appUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${appUrl}/dashboard/events/${event.id}`,
     }, { idempotencyKey: `checkout:${order.id}` });
 
     await admin.from("event_orders").update({ stripe_checkout_session_id: session.id }).eq("id", order.id);

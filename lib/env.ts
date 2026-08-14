@@ -9,26 +9,26 @@ export function getPublicAppUrl(): string {
   return vercelHost ? `https://${vercelHost}` : "http://localhost:3000";
 }
 
+const emptyToUndefined = (value: unknown) =>
+  typeof value === "string" && value.trim() ? value.trim() : undefined;
+
+const optionalString = z.preprocess(emptyToUndefined, z.string().min(1).optional());
+const optionalUrl = z.preprocess(emptyToUndefined, z.url().optional());
+
 const serverSchema = z.object({
-  NEXT_PUBLIC_APP_URL: z.preprocess(
-    (value) => (typeof value === "string" && value.trim() ? value.trim() : getPublicAppUrl()),
-    z.url(),
-  ),
-  NEXT_PUBLIC_SUPABASE_URL: z.url(),
-  NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(1),
-  SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
-  STRIPE_SECRET_KEY: z.string().min(1).optional(),
-  STRIPE_WEBHOOK_SECRET: z.string().min(1).optional(),
-  RESEND_API_KEY: z.string().min(1).optional(),
-  RESEND_FROM_EMAIL: z.email().optional(),
-  CRON_SECRET: z.string().min(24).optional(),
-  SENZAI_TENANT_ID: z.uuid().optional(),
-  SENZAI_INGEST_URL: z.url().optional(),
-  SENZAI_CONNECTION_KEY: z.string().min(1).optional(),
-  SENZAI_CONNECTION_SECRET: z.string().min(1).optional(),
-  META_CAPI_ACCESS_TOKEN: z.string().min(1).optional(),
-  META_CAPI_API_VERSION: z.string().min(1).optional(),
-  META_TEST_EVENT_CODE: z.string().min(1).optional(),
+  SUPABASE_SERVICE_ROLE_KEY: optionalString,
+  STRIPE_SECRET_KEY: optionalString,
+  STRIPE_WEBHOOK_SECRET: optionalString,
+  RESEND_API_KEY: optionalString,
+  RESEND_FROM_EMAIL: z.preprocess(emptyToUndefined, z.email().optional()),
+  CRON_SECRET: z.preprocess(emptyToUndefined, z.string().min(24).optional()),
+  SENZAI_TENANT_ID: z.preprocess(emptyToUndefined, z.uuid().optional()),
+  SENZAI_INGEST_URL: optionalUrl,
+  SENZAI_CONNECTION_KEY: optionalString,
+  SENZAI_CONNECTION_SECRET: optionalString,
+  META_CAPI_ACCESS_TOKEN: optionalString,
+  META_CAPI_API_VERSION: optionalString,
+  META_TEST_EVENT_CODE: optionalString,
 });
 
 export type ServerEnv = z.infer<typeof serverSchema>;
