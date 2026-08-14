@@ -1,70 +1,34 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CalendarHeart, Plus } from "lucide-react";
+import { ArrowRight, CalendarDays, Camera, CheckCircle2, Clock3, Mail, Plus, Sparkles, Users } from "lucide-react";
 import { createUserClient } from "@/lib/supabase/server";
 import { buttonVariants } from "@/components/ui/button";
 import { getDictionary } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/server";
-
-export const metadata: Metadata = { title: "Panel" };
+export const metadata: Metadata = { title:"Panel" };
 
 export default async function DashboardPage() {
-  const supabase = await createUserClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  const locale = await getLocale();
-  const dict = getDictionary(locale);
-
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("display_name")
-    .eq("id", user!.id)
-    .maybeSingle();
-
-  const { data: events } = await supabase
-    .from("events")
-    .select("id, title, status, starts_at, slug")
-    .order("starts_at", { ascending: true });
-
-  const firstName = profile?.display_name?.split(" ")[0] ?? "";
-
-  return (
-    <div>
-      <h1 className="font-serif text-3xl text-ink">
-        {dict.dashboard.welcome}
-        {firstName ? `, ${firstName}` : ""} 👋
-      </h1>
-
-      {!events?.length ? (
-        <div className="mt-16 flex flex-col items-center rounded-[2rem] border border-dashed border-sage-300 bg-sage-50/40 px-6 py-20 text-center">
-          <span className="inline-flex size-16 items-center justify-center rounded-full bg-sage-100 text-sage-600">
-            <CalendarHeart className="size-8" />
-          </span>
-          <h2 className="mt-6 font-serif text-2xl text-ink">{dict.dashboard.emptyTitle}</h2>
-          <p className="mt-2 max-w-sm text-muted">{dict.dashboard.emptySubtitle}</p>
-          <Link href="/dashboard/events/new" className={`${buttonVariants({ size: "lg" })} mt-8`}>
-            <Plus />
-            {dict.dashboard.createEvent}
-          </Link>
-        </div>
-      ) : (
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {events.map((event) => (
-            <li key={event.id}>
-              <Link
-                href={`/dashboard/events/${event.id}`}
-                className="block rounded-2xl border border-line/80 bg-surface p-6 shadow-[var(--shadow-soft)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)]"
-              >
-                <p className="font-serif text-lg text-ink">{event.title}</p>
-                <p className="mt-1 text-sm text-muted">{new Date(event.starts_at).toLocaleString(locale === "es" ? "es-MX" : "en-US")}</p>
-                <p className="mt-2 text-xs uppercase tracking-wider text-muted">{event.status}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
+  const supabase=await createUserClient(); const {data:{user}}=await supabase.auth.getUser(); const locale=await getLocale(); const dict=getDictionary(locale);
+  const [{data:profile},{data:events},{data:guests},{data:rsvps},{data:photos},{data:activity}]=await Promise.all([
+    supabase.from("profiles").select("display_name").eq("id",user!.id).maybeSingle(),
+    supabase.from("events").select("id,title,status,starts_at,slug").order("starts_at",{ascending:true}),
+    supabase.from("guests").select("id,event_id"), supabase.from("rsvps").select("event_id,status"), supabase.from("event_photos").select("event_id,status"),
+    supabase.from("audit_logs").select("id,action,event_id,created_at").order("created_at",{ascending:false}).limit(5),
+  ]);
+  const firstName=profile?.display_name?.split(" ")[0]??""; const eventRows=events??[]; const guestRows=guests??[]; const rsvpRows=rsvps??[]; const photoRows=photos??[];
+  const activeEvents=eventRows.filter(e=>!["completed","cancelled","deletion_pending"].includes(e.status)).length;
+  const attending=rsvpRows.filter(r=>r.status==="attending").length; const responses=rsvpRows.filter(r=>r.status!=="pending").length; const responseRate=guestRows.length?Math.round(responses/guestRows.length*100):0;
+  const isEs=locale==="es"; const nextEvent=eventRows.find(e=>new Date(e.starts_at)>=new Date())??eventRows[0]; const nextGuestCount=nextEvent?guestRows.filter(g=>g.event_id===nextEvent.id).length:0;
+  const stats=[{label:isEs?"Eventos activos":"Active events",value:activeEvents,icon:CalendarDays,tone:"sage"},{label:isEs?"Invitados":"Guests",value:guestRows.length,icon:Users,tone:"blush"},{label:"RSVP",value:`${responseRate}%`,icon:CheckCircle2,tone:"lavender"},{label:isEs?"Fotos":"Photos",value:photoRows.length,icon:Camera,tone:"gold"}];
+  const activityLabel=(action:string)=>{if(action.includes("guest"))return isEs?"Invitado agregado":"Guest added";if(action.includes("rsvp"))return isEs?"RSVP recibido":"RSVP received";if(action.includes("invitation"))return isEs?"Invitación enviada":"Invitation sent";if(action.includes("photo"))return isEs?"Foto compartida":"Photo shared";return isEs?"Evento actualizado":"Event updated";};
+  return <div className="dashboard-home">
+    <section className="dashboard-home-header"><div><p className="eyebrow"><Sparkles className="size-3.5"/>{isEs?"Tu estudio de celebraciones":"Your celebration studio"}</p><h1>{dict.dashboard.welcome}{firstName?`, ${firstName}`:""}</h1><p>{activeEvents?isEs?"Todo listo para seguir creando tu próximo gran momento.":"Everything is ready for your next great moment.":isEs?"Tus recuerdos comienzan aquí.":"Your memories begin here."}</p></div><Link href="/dashboard/events/new" className={buttonVariants({variant:"secondary",size:"lg"})}><Plus/>{dict.dashboard.createEvent}</Link></section>
+    <section className="dashboard-stats" aria-label={isEs?"Resumen":"Summary"}>{stats.map(({label,value,icon:Icon,tone},i)=><article key={label} className={`dashboard-stat stat-${tone}`} style={{animationDelay:`${i*80}ms`}}><span><Icon/></span><div><strong>{value}</strong><p>{label}</p></div></article>)}</section>
+    {!eventRows.length?<section className="dashboard-empty-studio"><span><CalendarDays/></span><h2>{dict.dashboard.emptyTitle}</h2><p>{dict.dashboard.emptySubtitle}</p><Link href="/dashboard/events/new" className={`${buttonVariants({size:"lg"})} mt-7`}><Plus/>{dict.dashboard.createEvent}</Link></section>:<>
+      <div className="dashboard-section-heading"><div><p className="eyebrow">{isEs?"En preparación":"In progress"}</p><h2>{isEs?"Tus próximos momentos":"Your upcoming moments"}</h2></div><Link href="/dashboard/events">{isEs?"Ver todos":"View all"}<ArrowRight/></Link></div>
+      <ul className="dashboard-event-grid">{eventRows.slice(0,3).map((event,i)=>{const invited=guestRows.filter(g=>g.event_id===event.id).length;const confirmed=rsvpRows.filter(r=>r.event_id===event.id&&r.status==="attending").length;const progress=invited?Math.round(rsvpRows.filter(r=>r.event_id===event.id&&r.status!=="pending").length/invited*100):0;return <li key={event.id} style={{animationDelay:`${i*90}ms`}}><Link href={`/dashboard/events/${event.id}`} className="dashboard-event-card"><div className="event-card-thumbnail"><CalendarDays/><span>{new Date(event.starts_at).toLocaleDateString(isEs?"es-MX":"en-US",{month:"short",day:"numeric"})}</span></div><div className="event-card-body"><div className="flex items-start justify-between gap-3"><h3>{event.title}</h3><span className="event-status">{event.status}</span></div><p className="event-date"><Clock3/>{new Date(event.starts_at).toLocaleString(isEs?"es-MX":"en-US",{dateStyle:"medium",timeStyle:"short"})}</p><div className="event-card-numbers"><span><Users/>{invited} {isEs?"invitados":"guests"}</span><span><CheckCircle2/>{confirmed} {isEs?"confirmados":"confirmed"}</span></div><div className="event-progress"><i style={{width:`${progress}%`}}/></div><small>{progress}% {isEs?"de respuestas recibidas":"responses received"}</small></div></Link></li>;})}</ul>
+      <div className="dashboard-lower-grid"><section className="recent-activity"><div className="dashboard-section-heading compact"><div><p className="eyebrow">{isEs?"En movimiento":"In motion"}</p><h2>{isEs?"Actividad reciente":"Recent activity"}</h2></div></div>{activity?.length?<ol>{activity.map(item=><li key={item.id}><span><Mail/></span><div><strong>{activityLabel(item.action)}</strong><p>{new Date(item.created_at).toLocaleString(isEs?"es-MX":"en-US")}</p></div></li>)}</ol>:<div className="activity-empty"><Sparkles/><p>{isEs?"La actividad de tus eventos aparecerá aquí.":"Your event activity will appear here."}</p></div>}</section>
+      <aside className="next-step-card"><p className="eyebrow">{isEs?"Tu próximo paso":"Your next step"}</p><h2>{nextGuestCount===0?(isEs?"Añade tus primeros invitados":"Add your first guests"):(isEs?"Continúa preparando el evento":"Keep preparing your event")}</h2><p>{nextGuestCount===0?(isEs?"Agrega invitados para comenzar a recibir confirmaciones.":"Add guests to start receiving confirmations."):(isEs?"Revisa respuestas, detalles y próximos pendientes.":"Review responses, details and upcoming tasks.")}</p>{nextEvent&&<Link href={nextGuestCount===0?`/dashboard/events/${nextEvent.id}/guests`:`/dashboard/events/${nextEvent.id}`}>{isEs?"Continuar":"Continue"}<ArrowRight/></Link>}</aside></div>
+    </>}
+  </div>;
 }

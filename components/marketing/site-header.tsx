@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand-mark";
 import { buttonVariants } from "@/components/ui/button";
 import { LocaleSwitcher } from "./locale-switcher";
@@ -23,8 +22,11 @@ export function SiteHeader({ dict, locale }: { dict: Dictionary; locale: Locale 
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
 
@@ -38,14 +40,14 @@ export function SiteHeader({ dict, locale }: { dict: Dictionary; locale: Locale 
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 transition-all duration-300",
+        "sticky top-0 z-50 bg-sage-mist/75 backdrop-blur-lg transition-all duration-300",
         scrolled
-          ? "border-b border-line/70 bg-surface/85 backdrop-blur-md shadow-[0_1px_20px_-12px_rgba(36,49,38,0.35)]"
-          : "border-b border-transparent",
+          ? "border-b border-sage-300/70 bg-sage-100/75 backdrop-blur-xl shadow-[0_8px_28px_-22px_rgba(51,68,56,0.32)]"
+          : "border-b border-sage-200/60",
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Link href="/" aria-label={dict.nav.getStarted} className="shrink-0">
+        <Link href="/" aria-label={dict.nav.getStarted} className="shrink-0 rounded-xl border border-line/60 bg-parchment/65 px-3 py-2 shadow-[var(--shadow-soft)]">
           <Logo />
         </Link>
 
@@ -76,30 +78,82 @@ export function SiteHeader({ dict, locale }: { dict: Dictionary; locale: Locale 
           onClick={() => setOpen((v) => !v)}
           aria-label="Menu"
           aria-expanded={open}
-          className="inline-flex size-10 items-center justify-center rounded-full text-ink lg:hidden"
+          aria-controls="mobile-navigation"
+          className="relative z-50 inline-flex size-10 items-center justify-center lg:hidden"
         >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          <span aria-hidden className="relative flex size-6 items-center justify-center">
+            <span
+              className={cn(
+                "absolute h-0.5 w-6 rounded-full bg-ink transition-all duration-300 ease-[cubic-bezier(0.76,0,0.24,1)]",
+                open ? "translate-y-0 rotate-45" : "-translate-y-2",
+              )}
+            />
+            <span
+              className={cn(
+                "absolute h-0.5 w-6 rounded-full bg-ink transition-all duration-300 ease-[cubic-bezier(0.76,0,0.24,1)]",
+                open ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100",
+              )}
+            />
+            <span
+              className={cn(
+                "absolute h-0.5 w-6 rounded-full bg-ink transition-all duration-300 ease-[cubic-bezier(0.76,0,0.24,1)]",
+                open ? "translate-y-0 -rotate-45" : "translate-y-2",
+              )}
+            />
+          </span>
         </button>
       </div>
 
-      {open && (
-        <div className="border-t border-line/70 bg-surface/95 backdrop-blur-md lg:hidden">
-          <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 sm:px-8">
-            {nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-base font-medium text-ink-soft hover:bg-sage-100/60"
-              >
-                {item.label}
-              </a>
-            ))}
-            <div className="my-2 h-px bg-line" />
-            <div className="flex items-center justify-between">
+      <div
+        className={cn("fixed inset-0 z-40 lg:hidden", open ? "pointer-events-auto" : "pointer-events-none")}
+        aria-hidden={!open}
+      >
+        <button
+          type="button"
+          tabIndex={open ? 0 : -1}
+          aria-label={locale === "es" ? "Cerrar menú" : "Close menu"}
+          onClick={() => setOpen(false)}
+          className={cn(
+            "absolute inset-0 size-full cursor-default bg-ink/25 backdrop-blur-sm transition-opacity duration-500",
+            open ? "opacity-100" : "opacity-0",
+          )}
+        />
+        <div
+          id="mobile-navigation"
+          className={cn(
+            "absolute right-0 top-0 flex h-full w-[85%] max-w-sm flex-col justify-center gap-1 bg-surface px-8 shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]",
+            open ? "translate-x-0" : "translate-x-full",
+          )}
+        >
+          {nav.map((item, i) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="py-1.5 font-serif text-4xl font-semibold text-ink transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] hover:text-gold-600"
+              style={{
+                opacity: open ? 1 : 0,
+                transform: open ? "translateX(0)" : "translateX(2rem)",
+                transitionDelay: `${open ? 100 + i * 60 : 0}ms`,
+              }}
+            >
+              {item.label}
+            </a>
+          ))}
+          <div
+            className="mt-8 border-t border-line pt-8"
+            style={{
+              opacity: open ? 1 : 0,
+              transform: open ? "translateX(0)" : "translateX(2rem)",
+              transition:
+                "opacity 500ms cubic-bezier(0.76,0,0.24,1), transform 500ms cubic-bezier(0.76,0,0.24,1)",
+              transitionDelay: open ? "450ms" : "0ms",
+            }}
+          >
+            <div className="mb-4">
               <LocaleSwitcher current={locale} />
             </div>
-            <div className="mt-2 flex flex-col gap-2">
+            <div className="flex flex-col gap-2">
               <Link href="/login" className={buttonVariants({ variant: "cream", size: "md" })} onClick={() => setOpen(false)}>
                 {dict.nav.login}
               </Link>
@@ -109,7 +163,7 @@ export function SiteHeader({ dict, locale }: { dict: Dictionary; locale: Locale 
             </div>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }
