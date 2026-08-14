@@ -9,6 +9,7 @@ import { FaqSection } from "@/components/marketing/faq-section";
 import { getDictionary } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/server";
 import { brand } from "@/lib/brand";
+import { getPublicAppUrl } from "@/lib/env";
 
 const categoryData = [
   ["wedding", "Boda", "Wedding", "Save the Date", "A beautiful chapter begins here.", "Una celebración donde cada detalle cuenta una historia de amor.", "romantic", 50, 50],
@@ -28,6 +29,6 @@ export default async function HomePage() {
   const locale = await getLocale();
   const dict = getDictionary(locale);
   const celebrationCategories: CelebrationCategory[] = categoryData.map(([id, esLabel, enLabel, headline, subheadline, description, tone, focalX, focalY], index) => ({ id, label: locale === "es" ? esLabel : enLabel, headline, subheadline, description, image: id === "wedding" ? "/brand/categories/wedding-v2.png" : id === "birthday" ? "/brand/categories/birthday-v2.png" : id === "quinceanera" ? "/brand/categories/quinceanera.png" : "/brand/dashboard-moodboard.png", focalX, focalY, tone, featured: index === 0 }));
-  const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: brand.name, url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000", description: dict.hero.subtitle, inLanguage: locale };
+  const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: brand.name, url: getPublicAppUrl(), description: dict.hero.subtitle, inLanguage: locale };
   return <><SplashScreen label={locale === "es" ? "Preparando tu celebración" : "Setting the scene"} /><SiteHeader dict={dict} locale={locale} /><main><Hero dict={dict} locale={locale} /><CelebrationMosaic categories={celebrationCategories} eyebrow={locale === "es" ? "Una invitación para cada historia" : "An invitation for every story"} title={locale === "es" ? "Celebra a tu manera." : "Celebrate your way."} exploreLabel={locale === "es" ? "Explorar más" : "Explore more"} /><Features dict={dict} /><HowItWorks dict={dict} /><PackagesSection dict={dict} locale={locale} /><FaqSection dict={dict} /><FinalCta dict={dict} /></main><SiteFooter dict={dict} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} /></>;
 }

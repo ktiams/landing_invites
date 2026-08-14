@@ -1,7 +1,19 @@
 import { z } from "zod";
 
+export function getPublicAppUrl(): string {
+  const configuredUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  if (configuredUrl) return configuredUrl;
+
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() || process.env.VERCEL_URL?.trim();
+  return vercelHost ? `https://${vercelHost}` : "http://localhost:3000";
+}
+
 const serverSchema = z.object({
-  NEXT_PUBLIC_APP_URL: z.url(),
+  NEXT_PUBLIC_APP_URL: z.preprocess(
+    (value) => (typeof value === "string" && value.trim() ? value.trim() : getPublicAppUrl()),
+    z.url(),
+  ),
   NEXT_PUBLIC_SUPABASE_URL: z.url(),
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(1),
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
