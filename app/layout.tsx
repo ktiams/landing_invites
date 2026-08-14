@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins, Playfair_Display } from "next/font/google";
 import { AttributionCapture } from "@/components/attribution-capture";
+import { getPublicAppUrl } from "@/lib/env";
 import { getLocale } from "@/lib/i18n/server";
 import { brand } from "@/lib/brand";
 import "./globals.css";
@@ -9,7 +10,7 @@ const bodyFont = Poppins({ subsets: ["latin"], variable: "--font-body", weight: 
 const displayFont = Playfair_Display({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(getPublicAppUrl()),
   title: {
     default: `${brand.name} — ${brand.tagline.es}`,
     template: `%s · ${brand.name}`,
