@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { createUserClient } from "@/lib/supabase/server";
 import { getEventMetrics } from "@/lib/event-metrics";
-import { getServerEnv } from "@/lib/env";
+import { getPublicAppUrl } from "@/lib/env";
 import { EventStatusBadge } from "@/components/events/status-badge";
 import { CopyButton } from "@/components/copy-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -49,7 +49,7 @@ export default async function EventDetailPage({
   const pkg = Array.isArray(event.packages) ? event.packages[0] : event.packages;
   const packageName = pkg ? (locale === "es" ? pkg.name_es : pkg.name_en) : d.noPackage;
   const hasPhotoDump = Boolean((pkg?.features as { photo_dump?: boolean } | null)?.photo_dump);
-  const publicUrl = `${getServerEnv().NEXT_PUBLIC_APP_URL}/e/${event.slug}`;
+  const publicUrl = `${getPublicAppUrl()}/e/${event.slug}`;
 
   const dateFormatted = new Intl.DateTimeFormat(locale === "es" ? "es-MX" : "en-US", {
     dateStyle: "full",

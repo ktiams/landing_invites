@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createUserClient } from "@/lib/supabase/server";
 import { ensureAccount } from "@/lib/account";
+import { safeInternalPath } from "@/lib/navigation";
 
 /**
  * Auth landing for every flow:
@@ -15,8 +16,7 @@ export async function GET(request: Request) {
   const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type") as EmailOtpType | null;
   const next = url.searchParams.get("next") ?? "/dashboard";
-  // Only allow internal redirects.
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
+  const safeNext = safeInternalPath(next);
 
   const supabase = await createUserClient();
 

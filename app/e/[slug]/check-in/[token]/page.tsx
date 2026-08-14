@@ -5,7 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getPublicEventBySlug } from "@/lib/public-event";
 import { hashGuestToken } from "@/lib/guest-token";
 import { getDictionary } from "@/lib/i18n";
-import { getServerEnv } from "@/lib/env";
+import { getPublicAppUrl } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "Pase de entrada",
@@ -51,7 +51,7 @@ export default async function GuestPassPage({
     );
   }
 
-  const passUrl = `${getServerEnv().NEXT_PUBLIC_APP_URL}/e/${slug}/check-in/${token}`;
+  const passUrl = `${getPublicAppUrl()}/e/${slug}/check-in/${token}`;
   const qrSvg = await qrToString(passUrl, {
     type: "svg",
     errorCorrectionLevel: "M",
